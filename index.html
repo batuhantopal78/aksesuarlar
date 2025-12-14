@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dikiş Makinası Aksesuarları</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 16px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 22px;
+    }
+    .card {
+      background: #fff;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn:active {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🧵 Dikiş Makinası Aksesuarları</h1>
+
+<div class="card"><input type="checkbox" value="Ayak Seti"> Ayak Seti</div>
+<div class="card"><input type="checkbox" value="Masura"> Masura</div>
+<div class="card"><input type="checkbox" value="İğne Seti"> İğne Seti</div>
+<div class="card"><input type="checkbox" value="Kayış"> Kayış</div>
+<div class="card"><input type="checkbox" value="Motor"> Motor</div>
+<div class="card"><input type="checkbox" value="LED Lamba"> LED Lamba</div>
+<div class="card"><input type="checkbox" value="Tabla"> Tabla</div>
+
+<button class="btn" onclick="sendWhatsApp()">📲 WhatsApp’tan Satıcıya Gönder</button>
+
+<script>
+function sendWhatsApp() {
+  const phone = "905312038978"; // kendi numaranı yaz
+  const checkboxes = document.querySelectorAll('input[type=checkbox]:checked');
+
+  if (checkboxes.length === 0) {
+    alert("Lütfen en az bir ürün seçin");
+    return;
+  }
+
+  let message = "Merhaba, aşağıdaki aksesuarlarla ilgileniyorum:%0A";
+  checkboxes.forEach(cb => {
+    message += `- ${cb.value}%0A`;
+  });
+
+  const url = `https://wa.me/${phone}?text=${message}`;
+  window.open(url, '_blank');
+}
+</script>
+
+</body>
+</html>
